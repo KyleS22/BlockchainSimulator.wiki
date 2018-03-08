@@ -5,7 +5,7 @@ Installation
 
 ***
 
-[Quick Start Guide]()
+* [Quick Start Guide]()
 
 ***
 Documentation
