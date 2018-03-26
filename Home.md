@@ -1,4 +1,4 @@
-### Blockchain Simulator
+# Blockchain Simulator
 
 ## Design
 
@@ -14,11 +14,11 @@ To transmit a newly mined block TCP multicast is used. It is possible that two n
 
 Describe the software environment in which the implementation was carried out
 
-# Language
+### Language
 
 The project was implemented in python (what version?). Python was used because of its ease of use with network communication and familiarity among group members.
 
-# Docker
+### Docker
 
 Docker is a tool.
 
@@ -45,4 +45,4 @@ Describe what each member of the group contributed
 
 amk564: code
 dmp452: documentation
-kts135: code, commenting?
+kts135: code
