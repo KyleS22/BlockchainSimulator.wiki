@@ -83,6 +83,14 @@ Include any learning obstacles or insights that took place
 
 ## Group Member Contributions
 
-amk564: code
+### amk564:
+#### Implementation
+* **Block, chain, and miner.** Fully implemented the block and chain structures along with the miner that calculates a nonce to try and find a a hash with enough 0's, recalculates difficulty, and adds new blocks to the chain.
+*
+*
+*
+*
+
+
 dmp452: documentation
 kts135: code
