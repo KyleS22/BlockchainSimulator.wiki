@@ -84,13 +84,22 @@ Include any learning obstacles or insights that took place
 ## Group Member Contributions
 
 ### amk564:
-#### Implementation
-* **Block, chain, and miner.** Fully implemented the block and chain structures along with the miner that calculates a nonce to try and find a a hash with enough 0's, recalculates difficulty, and adds new blocks to the chain.
-*
-*
-*
-*
+#### Design and Implementation
+* **Block, Chain, and Miner.** Fully designed and implemented the block and chain structures to maintain and verify the chain of blocks and their hashes along with the miner that calculates a nonce to try and find a hash with enough 0's, recalculates the difficulty for the next block, and adds new blocks to the chain.
+* **Block Flooding.** Designed and implemented the protocol for the flooding of blocks using UDP between peers in the network when a node successfully mines a block.
+* **Data Input and Flooding.** Designed and implemented the TCP service for receiving client ASCII input on port 9999, attaching a timestamp to it, and flooding it to peers in the network on port 10000. 
+* **Data Output.** Designed and implemented the TCP service for receiving client output requests where a block index can be requested on port 9998 and the contents of the block will be transmitted to the client.
+* **Request Envelopes and Base UDP and TCP servers.** Designed and implemented the base UDP and TCP services that handle requests and ports 9998, 9999, and 10000 that handle both peer to peer communication and communication with clients that are not part of the blockchain. This also includes the envelope design and routing for differentiating peer to peer messages on port 10000.
+* **Chain Resolution.** Designed and implemented the chain resolution protocol where a peer detects a chain with a greater or equal cost in the network, requests the resolution chain consisting of only block headers, validates the resolution chain, makes the corresponding block resolution requests to fill in any missing block body data once the chain has been validated, and replaces the node's current chain with the newly completed chain if it still has a higher cost.
+#### Environment
+* **Docker.** Created the necessary Docker configuration to allow multiple nodes to run on a virtual network on a single machine.
+#### Documentation
+* **Quick Start Guide.** Wrote the quick start guide for building, running, and interacting with the blockchain.
 
+### dmp452
+* **Documentation.**
 
-dmp452: documentation
-kts135: code
+### kts135:
+#### Design and Implementation
+* **Heartbeat and Discovery.** Designed and implemented the system for node discovery using UDP broadcasting and a soft-state node pool to clean up any nodes that are no longer part of the network.
+* **TCP Framing.** Designed and implemented the length framing system used for recognizing TCP messages sent between nodes on port 10000.
