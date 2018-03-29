@@ -20,35 +20,35 @@ Nodes within the blockchain communicate using TCP and UDP on port 10000. To allo
 #### Framing
 Because UDP is datagram-based, there is no need for framing because all messages sent using UDP are designed to fit in a single UDP segment. However, for messages sent over TCP on port 10000, length framing is used to differentiate between different messages in the stream. All messages in the stream are prefixed with a 4 byte length. This allows the length to be received first then the rest of the message to be received based on the known length.
 
-**Nodes and Discovery**
+### Nodes and Discovery
 
 The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
 
 All nodes in the network have discovery endpoints listening for heartbeats. A soft state timer is used to remove nodes from the node pool that have not sent out a heartbeat recently. When a heartbeat signal is detected, if that ID is not in the node pool it will be added to it, or if the ID is a known node it resets the timer.
 
-**The miner, chain, and blocks**
+### The miner, chain, and blocks
 
 Each node continuously mines, or generates new blocks of data. A block consists of many main components. It has a difficulty or cost that is how long the block should take to mine based on its nonce, a timestamp of when it was mined, a random entropy number to avoid duplicates, the previous hash and hash of the blocks data, and the data itself. If data is not given to a node from outside the network then the data will be arbitrary. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
 
 Once a new block is mined, it is added to a list of blocks, called the block chain. The node that mined the the new block will need to be transmitted to the other nodes. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
 
-**Data Input**
+### Data Input
 
 All nodes listen on port 9999 for a TCP connection for a client connection from outside of the network. This connection allows clients to send data to be stored in the block chain. Data is delimited with a new line character and has a maximum size of 65535 bytes.
 
 After data is received from a client, it is forwarded on port 10000 using UDP to all discovered nodes. A timestamp is added to the data to prevent this message from being passed along infinitely. When a message is received the node checks to see if the data-timestamp pair is unique to the node. If the message is unique, it is forwarded otherwise it is discarded.
 
-**Data Output Requests**
+### Data Output Requests
 
 All nodes also listen on port 9998 for a TCP connection for a client connection from outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
 
-**Mined Block Messages**
+### Mined Block Messages
 
 When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. The total cost of the block chain is also forwarded in this block message. 
 
 When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. If the block is added, the node checks the cost that was sent with the block to determine how it should adjust the difficulty of the blocks it is mining.
 
-**Chain Resolution**
+### Chain Resolution
 
 When a node receives a block message, 
 
