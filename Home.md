@@ -83,7 +83,7 @@ Include any learning obstacles or insights that took place
 
 ## Group Member Contributions
 
-### amk564:
+### Allan Kerr - amk564:
 #### Design and Implementation
 * **Block, Chain, and Miner.** Fully designed and implemented the block and chain structures to maintain and verify the chain of blocks and their hashes along with the miner that calculates a nonce to try and find a hash with enough 0's, recalculates the difficulty for the next block, and adds new blocks to the chain.
 * **Block Flooding.** Designed and implemented the protocol for the flooding of blocks using UDP between peers in the network when a node successfully mines a block.
@@ -96,10 +96,10 @@ Include any learning obstacles or insights that took place
 #### Documentation
 * **Quick Start Guide.** Wrote the quick start guide for building, running, and interacting with the blockchain.
 
-### dmp452
-* **Documentation.**
+### Dominik Pytlak - dmp452
+#### Documentation
 
-### kts135:
+### Kyle Seidenthal - kts135
 #### Design and Implementation
 * **Heartbeat and Discovery.** Designed and implemented the system for node discovery using UDP broadcasting and a soft-state node pool to clean up any nodes that are no longer part of the network.
 * **TCP Framing.** Designed and implemented the length framing system used for recognizing TCP messages sent between nodes on port 10000.
