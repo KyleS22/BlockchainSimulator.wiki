@@ -82,5 +82,14 @@ The blockchain can be queried using TCP on port 9998. This can be used to get th
 
 ### Example
 ```
+netcat localhost 9998 <<< "0"
+3797292862 : {}
+
 netcat localhost 9998 <<< "3"
+3797292862 : {
+	timestamp: 1522351989.6484513 blob: My ASCII message that I want to be stored in the blockchain
+}
+
+netcat localhost 9998 <<< "4"
+Index out of bounds.
 ```
