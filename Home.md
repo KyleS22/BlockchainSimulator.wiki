@@ -40,13 +40,15 @@ Describe the software environment in which the implementation was carried out
 
 ### Language
 
-The project was implemented in python (what version?). Python was used because of its ease of use with network communication and familiarity among group members.
+The project was implemented in python (what version?). Python was used for a number of reasons. Firstly the language was familiar among group members. Secondly, there are already numerous libraries available such as the hashing library and . Lastly, this language offered cross-platform support.
+
+Python was used because of its ease of use with network communication and familiarity among group members.
 
 ### Docker
 
-Docker is a tool.
-
-Kubernetes?
+Docker is a tool. Docker allows us to do 2 important things:
+1. Run it on any Linux, MacOS, or Windows computer without having to worry about differences in installed python versions and packages
+2. Run a virtual network and multiple nodes on a single machine to scale up and down the number of peers in the blockchain without having to have access to and use multiple physical machines
 
 ## Testing Results
 
