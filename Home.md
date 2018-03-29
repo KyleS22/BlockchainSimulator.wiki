@@ -10,11 +10,9 @@ All nodes in the network have discovery endpoints listening for heartbeats. A so
 
 **The miner, chain, and blocks**
 
-Each node continuously mines, or generates new blocks of data. A block consists of (import block features). Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
+Each node continuously mines, or generates new blocks of data. A block consists of many main components. It has a difficulty or cost that is how long the block should take to mine based on its nonce, a timestamp of when it was mined, a random entropy number to avoid duplicates, the previous hash and hash of the blocks data, and the data itself. If data is not given to a node from outside the network then the data will be arbitrary. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
 
-Once a new block is mined, it is added to a list of blocks, called the block chain, and the new block will need to be transmitted to the other nodes. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
-
-To transmit a newly mined block TCP multicast is used. It is possible that two nodes may mine a block at the same time. Chain conflicts are handled by (how?).
+Once a new block is mined, it is added to a list of blocks, called the block chain. The node that mined the the new block will need to be transmitted to the other nodes. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
 
 **Data Input**
 
@@ -28,13 +26,13 @@ All nodes also listen on port 9998 for a TCP connection for a client connection 
 
 **Mined Block Messages**
 
-When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. When a node receives a block it attempts to add it to the block chain. 
+When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. The total cost of the block chain is also forwarded in this block message. 
 
-When a node mines a block it floods the block using UDP on port 10000 to all of its discovered peers. It is wrapped in an envelope with the message type to allow it to be distinguished from data input flooding. Data input flooding also has a distinct message ID. When a node receives a block from a peer it tries to add it to its chain. If it is a new block, it will flood it to all of its peers. If it isn't, it will be discarded. The total cost of the chain is sent along with the block so that the receiving node can determine if its coming from a higher cost chain that it should be mining from instead of its current chain.
+When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. If the block is added, the node checks the cost that was sent with the block to determine how it should adjust the difficulty of the blocks it is mining.
 
 **Chain Resolution**
 
-When a node receives a block, 
+When a node receives a block message, 
 
 When a node receives a block mined block message it looks at the cost of the chain the block came from. If it is greater than or equal to the cost of its current chain, then the chain resolution protocol begins. It creates a new floating chain which consists of the genesis block and the block it received with all the blocks between missing. It then establishes a TCP connection on port 10000 with the peer that sent the block and sends a ChainResolution message which gets the receiver to send back the block headers for all blocks in its chain. This excludes the block's binary data. The node then takes the resolution chain and consisting of only headers and combines it with the floating chain to create a chain that it can check its cost and validity. If it finds the peer wasn't lying about it chains cost because the chain hashes are valid, then it sends a request for all block indices that are missing their body data on the same TCP connection. The peer then sends length framed blocks back containing the body data for the peer. This body data is added to the chain until the floating chain is complete. Once it is complete, if the cost is still greater, then the current chain is swapped out with the newly built chain.
 
