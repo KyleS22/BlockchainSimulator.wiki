@@ -46,3 +46,9 @@ docker service create --replicas 3 --name blobchain -p 9998:9998/tcp -p 9999:999
 ```
 docker service create --replicas 3 --name blobchain -p 9998:9998/tcp -p 9999:9999/tcp -p 10000:10000/udp -p 10000:10000/tcp  allankerr/blobchain:v1
 ```
+
+## 4. Scaling
+Once the service has been created, the number of peers in the network can be scaled up and down using the following command with the desired number of replicas:
+```
+docker service scale blobchain=5
+```
