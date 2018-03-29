@@ -67,12 +67,20 @@ docker service rm blobchain
 ```
 
 # Interacting with the Blockchain
-Interacting with the nodes can done using `netcat`.
+Interacting with the nodes can done using `netcat`. If the blockchain is being run on multiple nodes using Docker then all input will routed to the different nodes in the network using a round robin approach.
 
 ## Data Input
-ASCII data can be submitted to the blockchain using TCP on port 9998 using new line characters for framing. 
+ASCII data can be submitted to the blockchain using TCP on port 9999 using new line characters for framing. The TCP connection will be closed upon success.
+
+### Example
 ```
 netcat localhost 9999 <<< "My ASCII message that I want to be stored in the blockchain"
 ```
 
 ## Data Output
+The blockchain can be queried using TCP on port 9998. This can be used to get the data contained in a block in the chain by transmitting the index of the block in the blockchain as an ASCII message using new line characters for framing.
+
+### Example
+```
+netcat localhost 9998 <<< "3"
+```
