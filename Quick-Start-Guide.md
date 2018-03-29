@@ -35,7 +35,14 @@ docker build -t blobchain:v1 ./
 ```
 
 ## 3. Running
-Once the Docker image has been built, Docker can also be used to run the project. This can accomplished using the following command where the replicas can be changed to fit the desired number of peers in the network:
+Once the Docker image has been built, Docker can also be used to run the project. This can accomplished using the following command where the replicas can be changed to fit the desired number of peers in the network.
+
+**If you manually built the image, use the following command:**
 ```
 docker service create --replicas 3 --name blobchain -p 9998:9998/tcp -p 9999:9999/tcp -p 10000:10000/udp -p 10000:10000/tcp  blobchain:v1
+```
+
+**If you want to use the pre-built publicly available image on Docker Hub, use the following command:**
+```
+docker service create --replicas 3 --name blobchain -p 9998:9998/tcp -p 9999:9999/tcp -p 10000:10000/udp -p 10000:10000/tcp  allankerr/blobchain:v1
 ```
