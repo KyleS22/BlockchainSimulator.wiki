@@ -29,6 +29,10 @@ Docker allows multiple blockchain nodes to be run and communicate with each othe
 Docker supports Windows, Linux, and MacOS. [A guide to installing Docker can be found here.](https://docs.docker.com/install/)
 
 ## 2. Building
+The Docker image can be built using the following Docker command from the project root directory. If you do not want to build the Docker image, this step can be skipped by using the `allankerr/blobchain:v1` image publicly available on Docker Hub.
+```
+docker build -t blobchain:v1 ./
+```
 
 ## 3. Running
 Once the Docker image has been built, Docker can also be used to run the project. This can accomplished using the following command where the replicas can be changed to fit the desired number of peers in the network:
