@@ -57,7 +57,7 @@ docker service scale blobchain=5
 ### 5. Logging
 To view logs from the peers in the network, the following command can be used:
 ```
-docker logs -f blobchain
+docker service logs -f blobchain
 ```
 
 ### 6. Stopping
