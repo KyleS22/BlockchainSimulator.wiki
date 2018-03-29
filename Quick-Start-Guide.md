@@ -58,3 +58,9 @@ To view logs from the peers in the network, the following command can be used:
 ```
 docker logs -f blobchain
 ```
+
+## 6. Stopping
+To stop running the nodes on the machine, the following command can be used:
+```
+docker service rm blobchain
+```
