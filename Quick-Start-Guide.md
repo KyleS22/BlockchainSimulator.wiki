@@ -1,3 +1,7 @@
+# Table of Contents
+1. [Building and Running](Quick-Start-Guide#building-and-running)
+1. [Interacting with the Blockchain](Quick-Start-Guide#interacting-with-the-blockchain)
+
 # Building and Running
 The blockchain can be run in two environments. **Docker is the recommended environment** due to allowing multiple peer to peer nodes to be run on a single machine.
 1. [A single node can be run on a machine with Python 3.7 installed.](Quick-Start-Guide#single-machine)
