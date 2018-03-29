@@ -2,6 +2,24 @@
 
 ## Design
 
+### Peer to Peer Communication
+
+Nodes within the blockchain communicate using TCP and UDP on port 10000. To allow differentiating different messages that are used on the same port, a combination of envelopes and framing are used. All messages transmitted on port 10000 are wrapped in an envelope.
+
+#### Envelope
+* **Request Type.** The request type to differentiate the different types of messages.
+* **Request Message.** The binary data that can be decoded separately once the message has been routed to a function that can handle the corresponding request type.
+
+#### Request Types
+1. **Blob.** The request type when binary data received from a client outside the network is flooded to the peers in the network.
+1. **Mined Block.** The request type when a node mines and block and floods the block to the peers in the network.
+1. **Discovery.** The request type that is used for a discovery message when a node broadcasts that it is alive to other nodes in the network.
+1. **Resolution.** The request type to request all block headers for a peer's chain when a block finds a higher cost chain in the network.
+1. **Block Resolution.** The request type to request the block at a specific index in the chain from another node including its body data for completing a chain once the resolution chain headers have been verified.
+
+#### Framing
+Because UDP is datagram-based, there is no need for framing because all messages sent using UDP are designed to fit in a single UDP segment. However, for messages sent over TCP on port 10000, length framing is used to differentiate between different messages in the stream. All messages in the stream are prefixed with a 4 byte length. This allows the length to be received first then the rest of the message to be received based on the known length.
+
 **Nodes and Discovery**
 
 The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
