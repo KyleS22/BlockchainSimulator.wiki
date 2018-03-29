@@ -21,3 +21,17 @@ To run the project once dependencies have been installed you can use either `pyt
 ```
 python3 __main__.py
 ```
+
+# Docker
+Docker allows multiple blockchain nodes to be run and communicate with each other using a virtual network on a single machine.
+
+## 1. Installing Docker
+Docker supports Windows, Linux, and MacOS. [A guide to installing Docker can be found here.](https://docs.docker.com/install/)
+
+## 2. Building
+
+## 3. Running
+Once the Docker image has been built, Docker can also be used to run the project. This can accomplished using the following command where the replicas can be changed to fit the desired number of peers in the network:
+```
+docker service create --replicas 3 --name blobchain -p 9998:9998/tcp -p 9999:9999/tcp -p 10000:10000/udp -p 10000:10000/tcp  blobchain:v1
+```
