@@ -106,4 +106,4 @@ Include any learning obstacles or insights that took place
 #### Design and Implementation
 * **Heartbeat and Discovery.** Designed and implemented the system for node discovery using UDP broadcasting and a soft-state node pool to clean up any nodes that are no longer part of the network.
 * **TCP Framing.** Designed and implemented the length framing system used for recognizing TCP messages sent between nodes on port 10000.
-* **Pydoc html site
+* **Pydoc.** Created the documentation html at https://kyles22.github.io/BlockchainSimulator/index.html
