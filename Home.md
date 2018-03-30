@@ -57,7 +57,7 @@ When a node receives a block message, it checks what the cost of the chain recei
 
 The chain resolution begins by creating a new chain with only the very first block and the latest received block added. The node then establishes a TCP connection on port 10000 with the node that sent the block. The node sends a request to return just the block headers for all blocks in that nodes chain. The node inserts these headers into the new chain and verifies that the cost of this chain is correct and that it is a valid block chain. If the chain is not valid or costs less the message is discarded and the newly created chain is discarded as well.
 
-If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data, which is added to the new chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
+If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data of its chain, which is added to the newly created chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
 
 All TCP messages on port 10000 use length framing where the message is prefixed by its length to allow the receiver to extrapolate message boundaries from the TCP stream.
 
