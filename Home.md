@@ -61,7 +61,7 @@ All nodes also listen on port 9998 for a TCP connection for a client connection 
 
 When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. The total cost of the block chain is also forwarded in this block message. 
 
-When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. If the block is added, the node checks the cost that was sent with the block to determine how it should adjust the difficulty of the blocks it is mining.
+When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. The node checks the cost that was sent with the block to determine if it was from a chain with a higher cost. If the cost is higher, this node is missing blocks or is on a branched off chain and must perform a chain resolution.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Mining.png)
 
@@ -72,8 +72,6 @@ When a node receives a block message, it checks what the cost of the chain recei
 The chain resolution begins by creating a new chain with only the very first block and the latest received block added. The node then establishes a TCP connection on port 10000 with the node that sent the block. The node sends a request to return just the block headers for all blocks in that nodes chain. The node inserts these headers into the new chain and verifies that the cost of this chain is correct and that it is a valid block chain. If the chain is not valid or costs less the message is discarded and the newly created chain is discarded as well.
 
 If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data of its chain, which is added to the newly created chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
-
-All TCP messages on port 10000 use length framing where the message is prefixed by its length to allow the receiver to extrapolate message boundaries from the TCP stream.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Resolution.png)
 
@@ -89,15 +87,15 @@ Docker is a tool that operates on the idea of containers or running multiple app
 
 ## Testing Results
 
-The block chain simulation was tested on a virtual network to simulate how a larger network might operate. The following aspects were tested.
+The block chain simulation was tested on a virtual network to simulate how a larger network might operate. In ideal conditions the virtual network operates no different that a physical work but allows greater control of the nodes. This allowed for more effective testing by being able to scale the number of nodes easily. The following aspects of the project were tested.
 
-* **Mining Blocks.** A single node was able to mine new blocks and create its own block chain.
+* **Mining Blocks.** A single node was able to mine new blocks and add it to the block chain.
 * **Discovery of Nodes.** When a new node was created existing nodes were able to discover it and add it to the node pool.
 * **Sending Blocks.** When a new block is mined it is able to be sent and received to known nodes.
-* **Data Input.** An external client was able to connect to a node and the data into the block chain.
-* **Input Data Propagation.** When data is input into the network it is able to be passed between nodes.
+* **Data Input.** An external client was able to connect to a node and input data into the block chain.
+* **Input Data Propagation.** When data is input into the network it is able to be flooded to all known nodes in the network to be added to the block chain.
 * **Data Output.** An external client was able to connect to a node and request block data. The request was able to be processed and the data returned.
-* **Leaving the Network.** When a node leaves the network the remaining nodes are able to remove it from their node pool.
+* **Leaving the Network.** When a node leaves the network the remaining nodes are able to detect and remove them from their node pool.
 * **Resolution Detection.** A higher cost chain is able to be detected and the node is able to enter the chain resolution state.
 * **Chain Forwarding.** A node in the chain resolution state is able to receive a block chain from another node.
 
