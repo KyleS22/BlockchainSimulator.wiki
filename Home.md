@@ -87,6 +87,8 @@ Docker is a tool that operates on the idea of containers or running multiple app
 
 ## Testing Results
 
+### Results
+
 The block chain simulation was tested on a virtual network to simulate how a larger network might operate. In ideal conditions the virtual network operates no different that a physical work but allows greater control of the nodes. This allowed for more effective testing by being able to scale the number of nodes easily. The following aspects of the project were tested.
 
 * **Mining Blocks.** A single node was able to mine new blocks and add it to the block chain.
@@ -102,17 +104,28 @@ The block chain simulation was tested on a virtual network to simulate how a lar
 ### Known Bugs
 
 In our testing we uncovered the following bugs.
-
 * Currently data input only handles ASCII data, so characters outside of this may result in a decode error when attempting to output the data for a particular block. This causes the block data to not be outputted.
 * When a large number of nodes join at the same time, a node pool may have its list modified concurrently leaving to some discoveries initially missed.
 
-## Evaluation
+## Project Evaluation
 
-Evaluate the success of your project
+### Evaluation
 
-Include any learning obstacles or insights that took place
+Overall, the project was a success and we managed to achieve all goals we set out for the project on time. A block chain is able to created and verified while also taking input data from outside the network. The block chain is able to be scaled by adding and removing nodes from and to the network without disrupting its operation. The block chain resilient to fabricated blocks of data because of its chain resolution handling.
+
+### Learning Opportunities and Obstacles
+
+Throughout the development of the project our group ran into many challenges leading to many learning opportunities.
 
 Learnt about the block chain!
+
+About how the challenge of designing and implementing a network of nodes that can achieve consensus without having any trusted authority
+
+I'd say chain resolution was probably the biggest obstacle in developing a protocol that didn't involve trusting any of the data from other nodes
+
+### Future Recommendations
+
+The current operation to discover new nodes uses a UDP broadcast. This prevents our block chain implementation from ever being support on the internet since broadcast isn't support for outside a LAN network. Looking at existing block chain implementations, such as BitCoin, and there discovery methods would be a valuable resource on expanding in this area.
 
 ## Group Member Contributions
 
