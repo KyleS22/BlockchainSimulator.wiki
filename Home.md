@@ -133,7 +133,9 @@ Learnt about the block chain!
 #### Documentation
 * **Design.** Wrote the documentation for the design portion.
 * **Environment.** Wrote the documentation for the environment that the design was implemented in.
-* **Images.** Created the image showing communication of the nodes.
+* **Testing.** Wrote the documentation for the testing that was done for the project.
+* **Evaluation.** Wrote the documentation for the evaluation on the project that was discussed as a group.
+* **Images.** Created the images showing different types of communication.
 
 ### Kyle Seidenthal - kts135
 #### Design and Implementation
