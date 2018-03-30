@@ -29,6 +29,8 @@ The block chain simulator consists of nodes that represent an individual process
 
 All nodes in the network have discovery endpoints listening for heartbeats. A soft state timer is used to remove nodes from the node pool that have not sent out a heartbeat recently. When a heartbeat signal is detected, if that ID is not in the node pool it will be added to it, or if the ID is a known node it resets the timer.
 
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Heartbeat.png)
+
 ### The miner, chain, and blocks
 
 Each node continuously mines, or generates new blocks of data. A block consists of many main components. It has a difficulty or cost that is how long the block should take to mine based on its nonce, a timestamp of when it was mined, a random entropy number to avoid duplicates, the previous hash and hash of the blocks data, and the data itself. If data is not given to a node from outside the network then the data will be arbitrary. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
@@ -41,15 +43,21 @@ All nodes listen on port 9999 for a TCP connection for a client connection from 
 
 After data is received from a client, it is forwarded on port 10000 using UDP to all discovered nodes. A timestamp is added to the data to prevent this message from being passed along infinitely. When a message is received the node checks to see if the data-timestamp pair is unique to the node. If the message is unique, it is forwarded otherwise it is discarded.
 
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/InputData.png)
+
 ### Data Output Requests
 
 All nodes also listen on port 9998 for a TCP connection for a client connection from outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
+
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/OutputData.png)
 
 ### Mined Block Messages
 
 When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. The total cost of the block chain is also forwarded in this block message. 
 
 When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. If the block is added, the node checks the cost that was sent with the block to determine how it should adjust the difficulty of the blocks it is mining.
+
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Mining.png)
 
 ### Chain Resolution
 
@@ -61,7 +69,7 @@ If the received block headers confirm that total cost is greater than or equal t
 
 All TCP messages on port 10000 use length framing where the message is prefixed by its length to allow the receiver to extrapolate message boundaries from the TCP stream.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/CommunicationImage.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Resolution.png)
 
 ## Environment
 
