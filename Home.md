@@ -33,7 +33,13 @@ All nodes in the network have discovery endpoints listening for heartbeats. A so
 
 ### The miner, chain, and blocks
 
-Each node continuously mines, or generates new blocks of data. A block consists of many main components. It has a difficulty or cost that is how long the block should take to mine based on its nonce, a timestamp of when it was mined, a random entropy number to avoid duplicates, the previous hash and hash of the blocks data, and the data itself. If data is not given to a node from outside the network then the data will be arbitrary. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
+Each node continuously mines, or generates new blocks of data. A block consists of many components.
+* **Difficulty.** A difficulty or cost that is how long the block should take to mine based on its nonce. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
+* **Timestamp.** A timestamp of when it was mined.
+* **Entropy.** A random entropy number to avoid valid duplicates being generated.
+* **Previous Hash.** The previous hash which allows the blocks to be formed in a chain.
+* **Data Hash.** The hash is generated from the data and previous hash. 
+* **Data.** If data is not given to a node from outside the network then the data will be arbitrary.
 
 Once a new block is mined, it is added to a list of blocks, called the block chain. The node that mined the the new block will need to be transmitted to the other nodes. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
 
@@ -95,6 +101,8 @@ Sending entire chain
 Evaluate the success of your project
 
 Include any learning obstacles or insights that took place
+
+Learnt about the block chain!
 
 ## Group Member Contributions
 
