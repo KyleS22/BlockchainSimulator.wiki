@@ -7,7 +7,7 @@ Python documentation created using pydoc can be found at: https://kyles22.github
 
 ### Peer to Peer Communication
 
-Nodes within the blockchain communicate using TCP and UDP on port 10000. To allow differentiating different messages that are used on the same port, a combination of envelopes and framing are used. All messages transmitted on port 10000 are wrapped in an envelope.
+Nodes within the block chain communicate using TCP and UDP on port 10000. To allow differentiating different messages that are used on the same port, a combination of envelopes and framing are used. All messages transmitted on port 10000 are wrapped in an envelope.
 
 #### Envelope
 * **Request Type.** The request type to differentiate the different types of messages.
@@ -25,7 +25,7 @@ Because UDP is datagram-based, there is no need for framing because all messages
 
 ### Nodes and Discovery
 
-The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
+The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat as UDP on port 10000 every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
 
 All nodes in the network have discovery endpoints listening for heartbeats. A soft state timer is used to remove nodes from the node pool that have not sent out a heartbeat recently. When a heartbeat signal is detected, if that ID is not in the node pool it will be added to it, or if the ID is a known node it resets the timer.
 
@@ -89,12 +89,24 @@ Docker is a tool that operates on the idea of containers or running multiple app
 
 ## Testing Results
 
-Report on any measurements or simulation results you have obtained
+The block chain simulation was tested on a virtual network to simulate how a larger network might operate. The following aspects were tested.
 
-Generation of blocks
-Discovery of a new node
-Sending blocks between nodes
-Sending entire chain
+* **Mining Blocks.** A single node was able to mine new blocks and create its own block chain.
+* **Discovery of Nodes.** When a new node was created existing nodes were able to discover it and add it to the node pool.
+* **Sending Blocks.** When a new block is mined it is able to be sent and received to known nodes.
+* **Data Input.** An external client was able to connect to a node and the data into the block chain.
+* **Input Data Propagation.** When data is input into the network it is able to be passed between nodes.
+* **Data Output.** An external client was able to connect to a node and request block data. The request was able to be processed and the data returned.
+* **Leaving the Network.** When a node leaves the network the remaining nodes are able to remove it from their node pool.
+* **Resolution Detection.** A higher cost chain is able to be detected and the node is able to enter the chain resolution state.
+* **Chain Forwarding.** A node in the chain resolution state is able to receive a block chain from another node.
+
+### Known Bugs
+
+In our testing we uncovered the following bugs.
+
+* Currently data input only handles ASCII data, so characters outside of this may result in a decode error when attempting to output the data for a particular block. This causes the block data to not be outputted.
+* When a large number of nodes join at the same time, a node pool may have its list modified concurrently leaving to some discoveries initially missed.
 
 ## Evaluation
 
