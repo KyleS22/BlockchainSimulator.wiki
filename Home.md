@@ -53,9 +53,11 @@ When a node receives a block it attempts to add it to the block chain. If the bl
 
 ### Chain Resolution
 
-When a node receives a block message, 
+When a node receives a block message, it checks what the cost of the chain received. If the received chain cost is equal to or greater than the nodes current chain cost, the node enters a chain resolution protocol. 
 
-When a node receives a block mined block message it looks at the cost of the chain the block came from. If it is greater than or equal to the cost of its current chain, then the chain resolution protocol begins. It creates a new floating chain which consists of the genesis block and the block it received with all the blocks between missing. It then establishes a TCP connection on port 10000 with the peer that sent the block and sends a ChainResolution message which gets the receiver to send back the block headers for all blocks in its chain. This excludes the block's binary data. The node then takes the resolution chain and consisting of only headers and combines it with the floating chain to create a chain that it can check its cost and validity. If it finds the peer wasn't lying about it chains cost because the chain hashes are valid, then it sends a request for all block indices that are missing their body data on the same TCP connection. The peer then sends length framed blocks back containing the body data for the peer. This body data is added to the chain until the floating chain is complete. Once it is complete, if the cost is still greater, then the current chain is swapped out with the newly built chain.
+The chain resolution begins by creating a new chain with only the very first block and the latest received block added. The node then establishes a TCP connection on port 10000 with the node that sent the block. The node sends a request to return just the block headers for all blocks in that nodes chain. The node inserts these headers into the new chain and verifies that the cost of this chain is correct and that it is a valid block chain. If the chain is not valid or costs less the message is discarded and the newly created chain is discarded as well.
+
+If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data, which is added to the new chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
 
 All TCP messages on port 10000 use length framing where the message is prefixed by its length to allow the receiver to extrapolate message boundaries from the TCP stream.
 
