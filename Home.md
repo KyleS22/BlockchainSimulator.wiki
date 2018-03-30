@@ -101,6 +101,9 @@ Include any learning obstacles or insights that took place
 
 ### Dominik Pytlak - dmp452
 #### Documentation
+* **Design.** Wrote the documentation for the design portion.
+* **Environment.** Wrote the documentation for the environment that the design was implemented in.
+* **Images.** Created the image showing communication of the nodes.
 
 ### Kyle Seidenthal - kts135
 #### Design and Implementation
