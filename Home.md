@@ -29,7 +29,7 @@ The block chain simulator consists of nodes that represent an individual process
 
 All nodes in the network have discovery endpoints listening for heartbeats. A soft state timer is used to remove nodes from the node pool that have not sent out a heartbeat recently. When a heartbeat signal is detected, if that ID is not in the node pool it will be added to it, or if the ID is a known node it resets the timer.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Heartbeat.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/Heartbeat.png)
 
 ### The miner, chain, and blocks
 
@@ -49,13 +49,13 @@ All nodes listen on port 9999 for a TCP connection for a client connection from 
 
 After data is received from a client, it is forwarded on port 10000 using UDP to all discovered nodes. A timestamp is added to the data to prevent this message from being passed along infinitely. When a message is received the node checks to see if the data-timestamp pair is unique to the node. If the message is unique, it is forwarded otherwise it is discarded.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/InputData.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/InputData.png)
 
 ### Data Output Requests
 
 All nodes also listen on port 9998 for a TCP connection for a client connection from outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/OutputData.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/OutputData.png)
 
 ### Mined Block Messages
 
@@ -63,7 +63,7 @@ When a node successfully mines a block, it sends the block using UDP on port 100
 
 When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. The node checks the cost that was sent with the block to determine if it was from a chain with a higher cost. If the cost is higher, this node is missing blocks or is on a branched off chain and must perform a chain resolution.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Mining.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/Mining.png)
 
 ### Chain Resolution
 
@@ -73,7 +73,7 @@ The chain resolution begins by creating a new chain with only the very first blo
 
 If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data of its chain, which is added to the newly created chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
 
-![](https://github.com/KyleS22/BlockchainSimulator/blob/master/Resolution.png)
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/Resolution.png)
 
 ## Environment
 
