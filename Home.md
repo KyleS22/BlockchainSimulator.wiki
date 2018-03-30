@@ -61,6 +61,8 @@ If the received block headers confirm that total cost is greater than or equal t
 
 All TCP messages on port 10000 use length framing where the message is prefixed by its length to allow the receiver to extrapolate message boundaries from the TCP stream.
 
+![](https://github.com/KyleS22/BlockchainSimulator/blob/master/CommunicationImage.png)
+
 ## Environment
 
 ### Language
