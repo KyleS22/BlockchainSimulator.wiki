@@ -125,7 +125,7 @@ I'd say chain resolution was probably the biggest obstacle in developing a proto
 
 ### Future Recommendations
 
-The current operation to discover new nodes uses a UDP broadcast. This prevents our block chain implementation from ever being support on the internet since broadcast isn't support for outside a LAN network. Looking at existing block chain implementations, such as BitCoin, and there discovery methods would be a valuable resource on expanding in this area.
+The current operation to discover new nodes uses a UDP broadcast. This prevents our block chain implementation from ever being supported on the internet since broadcast isn't supported for outside a LAN network. Looking at existing block chain implementations, such as BitCoin, and their discovery methods would be a valuable resource on expanding in this area.
 
 ## Group Member Contributions
 
