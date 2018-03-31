@@ -21,7 +21,7 @@ Nodes within the block chain network communicate using TCP and UDP on port 10000
 1. **Block Resolution.** The request type to request the block at a specific index in the chain from another node including its body data for completing a chain once the resolution chain headers have been verified.
 
 #### Framing
-Because UDP is datagram-based, there is no need for framing because all messages sent using UDP are designed to fit in a single UDP segment. However, for messages sent over TCP on port 10000, length framing is used to differentiate between different messages in the stream. All messages in the stream are prefixed with a 4 byte length. This allows the length to be received first then the rest of the message to be received based on the known length.
+Because UDP is datagram-based, there is no need for framing because all messages sent using UDP are designed to fit in a single UDP segment. However, for messages sent over TCP on port 10000, length framing is used to differentiate between different messages in the stream. All messages in the stream are prefixed with a 4 byte length. This allows the length to be received first, followed by the rest of the message to be received based on the known length.
 
 ### Nodes and Discovery
 
