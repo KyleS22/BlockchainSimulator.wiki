@@ -53,7 +53,7 @@ After data is received from a client, it is forwarded on port 10000 using UDP to
 
 ### Data Output Requests
 
-All nodes also listen on port 9998 for a TCP connection for a client connection from outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
+All nodes also listen on port 9998 for a TCP connection from a client outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/OutputData.png)
 
