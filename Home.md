@@ -61,7 +61,7 @@ All nodes also listen on port 9998 for a TCP connection from a client outside of
 
 When a node successfully mines a block, it sends the block using UDP on port 10000 to all discovered nodes. The block data is wrapped in an envelope, which will allow it to be distinguished from client input data which is forwarded on the same port. The total cost of the block chain is also forwarded in this block message. 
 
-When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. The node checks the cost that was sent with the block to determine if it was from a chain with a higher cost. If the cost is higher, this node is missing blocks or is on a branched off chain and must perform a chain resolution.
+When a node receives a block it attempts to add it to the block chain. If the block can be added, it is forwarded to all discovered nodes, otherwise the block is discarded. The node checks the cost that was sent with the block to determine if it was from a chain with a higher cost than its own chain. If the cost is higher, this node is missing blocks or is on a branched off chain and must perform a chain resolution.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/Mining.png)
 
