@@ -115,13 +115,9 @@ Overall, the project was a success and we managed to achieve all goals we set ou
 
 ### Learning Opportunities and Obstacles
 
-Throughout the development of the project our group ran into many challenges leading to many learning opportunities.
+Throughout the development of the project our group ran into many challenges which lead to many learning opportunities for block chain technology. Our group learnt about how nodes can achieve consensus without having a central authority. We learnt about network discovery using broadcasting, and how this discovery can lead to further communication. Our group learnt about handling communication in a larger peer to peer network.
 
-Learnt about the block chain!
-
-About how the challenge of designing and implementing a network of nodes that can achieve consensus without having any trusted authority
-
-I'd say chain resolution was probably the biggest obstacle in developing a protocol that didn't involve trusting any of the data from other nodes
+The largest obstacle in our project was developing a chain resolution protocol. This proved to be very difficult since nodes can't trust data from any other node. Each node needs to be able to verify chains and handle both correct and incorrect data. Being able to resolve discrepancies is extremely important in a block chain because it relies on not having a central authority. 
 
 ### Future Recommendations
 
@@ -144,11 +140,10 @@ The current operation to discover new nodes uses a UDP broadcast. This prevents 
 
 ### Dominik Pytlak - dmp452
 #### Documentation
-* **Design.** Wrote the documentation for the design portion.
+* **Design.** Wrote the documentation for the design portion and created the images showing different types of communication.
 * **Environment.** Wrote the documentation for the environment that the design was implemented in.
 * **Testing.** Wrote the documentation for the testing that was done for the project.
 * **Evaluation.** Wrote the documentation for the evaluation on the project that was discussed as a group.
-* **Images.** Created the images showing different types of communication.
 
 ### Kyle Seidenthal - kts135
 #### Design and Implementation
