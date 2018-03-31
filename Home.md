@@ -25,7 +25,7 @@ Because UDP is datagram-based, there is no need for framing because all messages
 
 ### Nodes and Discovery
 
-The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat as UDP on port 10000 every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
+The block chain simulator consists of nodes that represent an individual processing unit across the network. Each node has a unique ID and heartbeat thread that broadcasts a heartbeat via UDP on port 10000 every few seconds. This heartbeat signal is used to discover new nodes and add them to the list of nodes called the node pool, and to determine which nodes are still in the network. Each node is responsible for maintaining its own node pool. 
 
 All nodes in the network have discovery endpoints listening for heartbeats. A soft state timer is used to remove nodes from the node pool that have not sent out a heartbeat recently. When a heartbeat signal is detected, if that ID is not in the node pool it will be added to it, or if the ID is a known node it resets the timer.
 
@@ -37,11 +37,11 @@ Each node continuously mines, or generates new blocks of data. A block consists 
 * **Difficulty.** A difficulty or cost that is how long the block should take to mine based on its nonce. Blocks are mined at a constant rate by adjusting the difficulty to calculate the hash of the next block. 
 * **Timestamp.** A timestamp of when it was mined.
 * **Entropy.** A random entropy number to avoid valid duplicates being generated.
-* **Previous Hash.** The previous hash which allows the blocks to be formed in a chain.
+* **Previous Hash.** The hash of the previous block which allows the blocks to be formed in a chain.
 * **Data Hash.** The hash is generated from the data and previous hash. 
 * **Data.** If data is not given to a node from outside the network then the data will be arbitrary.
 
-Once a new block is mined, it is added to a list of blocks, called the block chain. The node that mined the the new block will need to be transmitted to the other nodes. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
+Once a new block is mined, it is added to a list of blocks, called the block chain. The node that mined the new block will need to transmit the block to the other nodes in the network. While each node maintains its own block chain, every node should have the same block chain because of the communication of blocks.
 
 ### Data Input
 
