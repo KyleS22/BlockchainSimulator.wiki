@@ -7,7 +7,7 @@ Python documentation created using pydoc can be found at: https://kyles22.github
 
 ### Peer to Peer Communication
 
-Nodes within the block chain communicate using TCP and UDP on port 10000. To allow differentiating different messages that are used on the same port, a combination of envelopes and framing are used. All messages transmitted on port 10000 are wrapped in an envelope.
+Nodes within the block chain network communicate using TCP and UDP on port 10000. To allow differentiating messages that are used on the same port, a combination of envelopes and framing are used. All messages transmitted on port 10000 are wrapped in an envelope.
 
 #### Envelope
 * **Request Type.** The request type to differentiate the different types of messages.
