@@ -105,7 +105,6 @@ The block chain simulation was tested on a virtual network to simulate how a lar
 
 In our testing we uncovered the following bugs.
 * Currently data input only handles ASCII data, so characters outside of this may result in a decode error when attempting to output the data for a particular block. This causes the block data to not be outputted.
-* When a large number of nodes join at the same time, a node pool may have its list modified concurrently leaving to some discoveries initially missed.
 
 ## Project Evaluation
 
