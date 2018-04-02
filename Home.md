@@ -47,13 +47,13 @@ Once a new block is mined, it is added to a list of blocks, called the block cha
 
 All nodes listen on port 9999 for a TCP connection for a client connection from outside of the network. This connection allows clients to send data to be stored in the block chain. Data is delimited with a new line character and has a maximum size of 65535 bytes.
 
-After data is received from a client, it is forwarded on port 10000 using UDP to all discovered nodes. A timestamp is added to the data to prevent this message from being passed along infinitely. When a message is received the node checks to see if the data-timestamp pair is unique to the node. If the message is unique, it is forwarded otherwise it is discarded.
+After data is received from a client, it is forwarded on port 10000 using UDP to all discovered nodes. A timestamp is added to the data to prevent this message from being passed along infinitely. When a message is received the node checks to see if the data-timestamp pair is unique to the node. If the message is unique it is forwarded, otherwise it is discarded.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/InputData.png)
 
 ### Data Output Requests
 
-All nodes also listen on port 9998 for a TCP connection from a client outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like receive the data and timestamp from.
+All nodes also listen on port 9998 for a TCP connection from a client outside of the network. This allows for clients to request for data from the block chain. Clients provide an index for which block they would like to receive the data and timestamp from.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/OutputData.png)
 
@@ -69,9 +69,9 @@ When a node receives a block it attempts to add it to the block chain. If the bl
 
 When a node receives a block message, it checks what the cost of the chain received. If the received chain cost is equal to or greater than the nodes current chain cost, the node enters a chain resolution protocol. 
 
-The chain resolution begins by creating a new chain with only the very first block and the latest received block added. The node then establishes a TCP connection on port 10000 with the node that sent the block. The node sends a request to return just the block headers for all blocks in that nodes chain. The node inserts these headers into the new chain and verifies that the cost of this chain is correct and that it is a valid block chain. If the chain is not valid or costs less the message is discarded and the newly created chain is discarded as well.
+The chain resolution begins by creating a new chain with only the very first block and the latest received block added. The node then establishes a TCP connection on port 10000 with the node that sent the block. The node sends a request to return just the block headers for all blocks in that node's chain. The node inserts these headers into the new chain and verifies that the cost of this chain is correct and that it is a valid block chain. If the chain is not valid or costs less the message is discarded and the newly created chain is discarded as well.
 
-If the received block headers confirm that total cost is greater than or equal to the nodes original chain, the node will make a request for the missing block body data. The other node returns the body data of its chain, which is added to the newly created chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
+If the received block headers confirm that total cost is greater than or equal to the node's original chain, the node will make a request for the missing block body data. The other node returns the body data of its chain, which is added to the newly created chain. Once the new chain has been filled, the node checks a final time to see if the cost is still greater than the original chain. If it is, the original chain is discarded and replaced with the new one.
 
 ![](https://github.com/KyleS22/BlockchainSimulator/blob/master/images/Resolution.png)
 
@@ -83,7 +83,7 @@ The project was implemented in Python 3.7. Python was used for a number of reaso
 
 ### Docker
 
-Docker is a tool that operates on the idea of containers or running multiple applications on a single host. This allows the project to be ran on a single machine with the ability to scale the number of nodes in the block chain without needing multiple physical machines. Docker also allows the project to be ran on different operating systems without having to worry about consistency with python versions and packages. 
+Docker is a tool that operates on the idea of containers or running multiple applications on a single host. This allows the project to be run on a single machine with the ability to scale the number of nodes in the block chain network without needing multiple physical machines. Docker also allows the project to be run on different operating systems without having to worry about consistency with python versions and packages. 
 
 ## Testing Results
 
@@ -91,7 +91,7 @@ Docker is a tool that operates on the idea of containers or running multiple app
 
 The block chain simulation was tested on a virtual network to simulate how a larger network might operate. In ideal conditions the virtual network operates no different that a physical work but allows greater control of the nodes. This allowed for more effective testing by being able to scale the number of nodes easily. The following aspects of the project were tested.
 
-* **Mining Blocks.** A single node was able to mine new blocks and add it to the block chain.
+* **Mining Blocks.** A single node was able to mine new blocks and add them to the block chain.
 * **Discovery of Nodes.** When a new node was created existing nodes were able to discover it and add it to the node pool.
 * **Sending Blocks.** When a new block is mined it is able to be sent and received to known nodes.
 * **Data Input.** An external client was able to connect to a node and input data into the block chain.
@@ -104,17 +104,17 @@ The block chain simulation was tested on a virtual network to simulate how a lar
 ### Known Bugs
 
 In our testing we uncovered the following bugs.
-* Currently data input only handles ASCII data, so characters outside of this may result in a decode error when attempting to output the data for a particular block. This causes the block data to not be outputted.
+* Currently data input only handles ASCII data, so characters outside of this may result in a decode error when attempting to output the data for a particular block. This causes the block data to not be output.
 
 ## Project Evaluation
 
 ### Evaluation
 
-Overall, the project was a success and we managed to achieve all goals we set out for the project on time. A block chain is able to created and verified while also taking input data from outside the network. The block chain is able to be scaled by adding and removing nodes from and to the network without disrupting its operation. The block chain resilient to fabricated blocks of data because of its chain resolution handling.
+Overall, the project was a success and we managed to achieve all goals we set out for the project on time. A block chain is able to created and verified while also taking input data from outside the network. The block chain network is able to be scaled by adding and removing nodes to and from the network without disrupting its operation. The block chain resilient to fabricated blocks of data because of its chain resolution handling.
 
 ### Learning Opportunities and Obstacles
 
-Throughout the development of the project our group ran into many challenges which lead to many learning opportunities for block chain technology. Our group learnt about how nodes can achieve consensus without having a central authority. We learnt about network discovery using broadcasting, and how this discovery can lead to further communication. Our group learnt about handling communication in a larger peer to peer network.
+Throughout the development of the project our group ran into many challenges which lead to many learning opportunities for block chain technology. Our group learned about how nodes can achieve consensus without having a central authority. We learned about network discovery using broadcasting, and how this discovery can lead to further communication. Our group learned about handling communication in a larger peer to peer network.
 
 The largest obstacle in our project was developing a chain resolution protocol. This proved to be very difficult since nodes can't trust data from any other node. Each node needs to be able to verify chains and handle both correct and incorrect data. Being able to resolve discrepancies is extremely important in a block chain because it relies on not having a central authority. 
 
