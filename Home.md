@@ -148,4 +148,5 @@ The current operation to discover new nodes uses a UDP broadcast. This prevents 
 #### Design and Implementation
 * **Heartbeat and Discovery.** Designed and implemented the system for node discovery using UDP broadcasting and a soft-state node pool to clean up any nodes that are no longer part of the network.
 * **TCP Framing.** Designed and implemented the length framing system used for recognizing TCP messages sent between nodes on port 10000.
+* **Research and Design.** Researched current blockchain technologies and protocols and designed blockchain structure.
 * **Pydoc.** Created the documentation html at https://kyles22.github.io/BlockchainSimulator/index.html
