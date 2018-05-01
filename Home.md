@@ -150,3 +150,4 @@ The current operation to discover new nodes uses a UDP broadcast. This prevents 
 * **TCP Framing.** Designed and implemented the length framing system used for recognizing TCP messages sent between nodes on port 10000.
 * **Research and Design.** Researched current blockchain technologies and protocols and designed blockchain structure.
 * **Pydoc.** Created the documentation html at https://kyles22.github.io/BlockchainSimulator/index.html
+* **Acceptance Tests.** Tested to verify that node discovery and chain resolution were correct
